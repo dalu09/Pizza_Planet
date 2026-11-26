@@ -6,10 +6,10 @@
   <title>Pizza Planet · Exoplanetas de la NASA en 3D</title>
   <meta name="description" content="Explora los exoplanetas confirmados del NASA Exoplanet Archive: mapa 3D, comparación con la Tierra, línea del tiempo de descubrimientos y fichas científicas.">
   <meta name="theme-color" content="#070911">
-  <!-- Tipografías: Space Grotesk (titulares e interfaz), IBM Plex Mono (datos) -->
+  <!-- Tipografías: Fraunces (titulares), Plus Jakarta Sans (interfaz), Space Mono (datos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
   <!-- Tailwind CSS para estilos rápidos y responsivos -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -25,10 +25,9 @@
             uv: '#505B9A'
           },
           fontFamily: {
-            display: ['Orbitron', 'sans-serif'],
-            editorial: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -53,7 +52,7 @@
 
     html { color-scheme: dark; }
     body {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: var(--night);
       color: var(--titanio);
       overflow: hidden;
@@ -127,7 +126,7 @@
       padding: 1.05rem 1.6rem 1.05rem 1.75rem;
       background: var(--plasma);
       color: var(--night);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       font-weight: 600;
       font-size: 0.95rem;
       letter-spacing: 0.16em;
@@ -151,7 +150,7 @@
 
     /* ===== Inicio: titular con sombra desplazada e inclinación ===== */
     .hero-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-weight: 600;
       line-height: 0.94;
       letter-spacing: -0.035em;
@@ -187,9 +186,9 @@
       clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
     }
     .label-mono {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: rgba(244, 241, 232, 0.68);
     }
@@ -240,7 +239,7 @@
     .method-option:hover { background: rgba(244, 241, 232, 0.06); }
     .method-option:has(input:checked) { background: rgba(40, 231, 245, 0.12); color: var(--titanio); }
     .method-option:has(input:focus-visible) { outline: 2px solid var(--cian); outline-offset: -2px; }
-    .method-option .count { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: rgba(244, 241, 232, 0.6); font-variant-numeric: tabular-nums; }
+    .method-option .count { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 0.75rem; color: rgba(244, 241, 232, 0.6); font-variant-numeric: tabular-nums; }
     .data-row { display: flex; align-items: baseline; gap: 0.5rem; }
     .data-row dt { color: rgba(244, 241, 232, 0.72); flex: none; }
     .data-row .leader { flex: 1; min-width: 1rem; border-bottom: 1px dotted rgba(244, 241, 232, 0.28); transform: translateY(-4px); }
@@ -268,10 +267,10 @@
       gap: 0.5rem;
       min-height: 52px;
       padding: 0 0.5rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: rgba(244, 241, 232, 0.6);
       border-top: 2px solid transparent;
@@ -284,7 +283,7 @@
       text-shadow: 0 0 14px rgba(255, 45, 170, 0.55);
     }
     .tab[aria-disabled="true"] { color: rgba(244, 241, 232, 0.38); cursor: default; }
-    @media (max-width: 639px) { .tab { font-size: 0.66rem; letter-spacing: 0.06em; white-space: nowrap; padding: 0 0.25rem; } }
+    @media (max-width: 639px) { .tab { font-size: 0.66rem; letter-spacing: 0.08em; white-space: nowrap; padding: 0 0.25rem; } }
 
     /* Etiquetas y tooltip sobre el lienzo */
     .map-label {
@@ -292,7 +291,7 @@
       left: 0;
       top: 0;
       white-space: nowrap;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Space Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.08em;
       color: rgba(244, 241, 232, 0.55);
@@ -307,7 +306,7 @@
       padding: 0.45rem 0.65rem;
       background: rgba(16, 16, 25, 0.96);
       border: 1px solid rgba(244, 241, 232, 0.18);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Space Mono', monospace;
       font-size: 12px;
       line-height: 1.45;
       white-space: nowrap;
@@ -317,6 +316,9 @@
     /* Distribución: paneles flotantes en escritorio, hoja inferior en móvil */
     #explore-filters { position: absolute; left: 1rem; top: 1rem; bottom: 1rem; width: 300px; overflow-y: auto; z-index: 30; }
     #explore-selected { position: absolute; right: 1rem; top: 1rem; width: 330px; max-height: calc(100% - 2rem); overflow-y: auto; z-index: 30; }
+    #explore-filters.is-collapsed, #explore-selected.is-collapsed { display: none; }
+    #open-filters[hidden], #restore-selected[hidden] { display: none !important; }
+    #restore-selected { position: absolute; top: 1rem; right: 1rem; z-index: 30; }
     @media (max-width: 1023px) {
       #explore-filters {
         position: fixed;
@@ -333,9 +335,11 @@
         transition: transform 0.35s var(--ease-out), visibility 0s linear 0.35s;
         box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
       }
+      #explore-filters.is-collapsed { display: block; }
       #explore-filters.is-open { transform: none; visibility: visible; transition: transform 0.35s var(--ease-out); }
       #explore-selected { left: 0.75rem; right: 0.75rem; top: auto; bottom: 0.75rem; width: auto; max-height: 58%; }
       #explore-selected:not(.is-expanded) .sel-extra { display: none; }
+      #restore-selected { top: auto; right: 0.75rem; bottom: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       #explore-filters { transition: none !important; }
@@ -350,10 +354,10 @@
     .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     .cmp-table th, .cmp-table td { padding: 0.7rem 0.8rem; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(244, 241, 232, 0.12); }
     .cmp-table th:first-child, .cmp-table td:first-child { text-align: left; position: sticky; left: 0; background: var(--night); }
-    .cmp-table thead th { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cian); border-bottom-color: rgba(244, 241, 232, 0.25); }
+    .cmp-table thead th { font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cian); border-bottom-color: rgba(244, 241, 232, 0.25); }
     .cmp-table tr.is-ref td { background: rgba(40, 231, 245, 0.07); }
     .cmp-table tr.is-ref td:first-child { background: #0b1a1e; }
-    .cmp-table .muted { color: rgba(244, 241, 232, 0.5); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    .cmp-table .muted { color: rgba(244, 241, 232, 0.5); font-family: 'Space Mono', monospace; font-size: 0.8rem; }
     @media (prefers-reduced-motion: no-preference) {
       .compare-svg.is-new .compare-body { animation: compare-in 0.55s var(--ease-out) both; transform-box: fill-box; transform-origin: 50% 100%; }
     }
@@ -370,7 +374,7 @@
       gap: 1rem;
       padding: 0.75rem 1.1rem;
       border-bottom: 1px dashed rgba(244, 241, 232, 0.22);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -429,7 +433,7 @@
     #fuentes-screen h2,
     #fuentes-screen h3,
     .screen main :is(h1, h2, h3) {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
@@ -563,7 +567,7 @@
       align-items: center;
       gap: 0.75rem;
       color: rgba(221, 231, 238, 0.58);
-      font: 10px/1.5 'IBM Plex Mono', monospace;
+      font: 10px/1.5 'Space Mono', monospace;
       letter-spacing: 0.09em;
       text-transform: uppercase;
     }
@@ -582,7 +586,7 @@
       margin-bottom: 1.35rem;
       color: rgba(167, 206, 220, 0.82);
       font-size: 0.62rem;
-      letter-spacing: 0.17em;
+      letter-spacing: 0.08em;
       line-height: 1.7;
     }
     .hero-eyebrow i { width: 20px; height: 1px; background: rgba(229, 197, 142, 0.65); }
@@ -604,7 +608,7 @@
       margin-top: 1.65rem;
       color: rgba(209, 222, 232, 0.75);
       font-size: 0.68rem;
-      letter-spacing: 0.17em;
+      letter-spacing: 0.08em;
     }
     #home-screen .hero-steps span { color: rgba(229, 197, 142, 0.75); }
     #home-screen .hero-description {
@@ -694,9 +698,9 @@
     .screen:not(#home-screen) main h2,
     .screen:not(#home-screen) main h3 {
       color: #F1F1EC;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
     .screen:not(#home-screen) .panel,
     .screen:not(#home-screen) .ticket {
@@ -712,7 +716,7 @@
       min-height: 54px;
       border-top: 2px solid transparent;
       color: rgba(221, 231, 238, 0.55);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       transition: color 0.18s ease, background 0.18s ease;
     }
     .screen:not(#home-screen) nav[data-tabs] {
@@ -791,7 +795,7 @@
       .hero-visual-caption { left: 16%; bottom: 0; font-size: 8px; }
       #home-screen .hero-eyebrow { margin-bottom: 0.9rem; font-size: 0.57rem; }
       #home-screen .hero-title { font-size: clamp(3.35rem, 14vw, 5rem); }
-      #home-screen .hero-steps { margin-top: 1.2rem; font-size: 0.62rem; letter-spacing: 0.12em; }
+      #home-screen .hero-steps { margin-top: 1.2rem; font-size: 0.62rem; letter-spacing: 0.08em; }
       #home-screen .hero-description { margin-top: 0.85rem; font-size: 0.95rem; line-height: 1.7; }
       #home-screen .hero-actions { margin-top: 1.4rem; gap: 1rem; }
       #home-screen .hero-note { margin-top: 1rem; }
@@ -959,24 +963,25 @@
       margin-bottom: 1rem;
       color: #B5D9EA;
       font-size: 0.68rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.08em;
     }
     .hero-eyebrow i { background: var(--plasma); }
     #home-screen .hero-title {
       width: 100%;
       max-width: 760px;
       color: #fff;
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-size: clamp(3rem, 6.1vw, 6rem);
-      font-weight: 700;
-      letter-spacing: -0.07em;
-      line-height: 0.88;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      font-variation-settings: "SOFT" 50, "WONK" 1;
       text-shadow: 0 3px 25px rgba(0, 0, 0, 0.72), 0 0 60px rgba(14, 17, 39, 0.72);
-      text-transform: uppercase;
     }
     #home-screen .hero-title .text-plasma {
-      color: #fff;
-      font-style: normal;
+      color: #FFD34F;
+      font-style: italic;
+      font-weight: 500;
       text-shadow: 0 0 32px rgba(121, 217, 242, 0.2);
     }
     #home-screen .hero-steps {
@@ -984,7 +989,7 @@
       color: #FFD34F;
       font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.08em;
     }
     #home-screen .hero-steps span { color: rgba(255, 255, 255, 0.62); }
     #home-screen .hero-description {
@@ -1003,7 +1008,7 @@
       background: linear-gradient(135deg, #FFE27E, #FFC844);
       box-shadow: 0 6px 32px rgba(255, 193, 57, 0.23);
       color: #171322;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -1048,9 +1053,9 @@
     .screen:not(#home-screen) main h2,
     .screen:not(#home-screen) main h3 {
       color: #F7F5F0;
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.035em;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
     .screen:not(#home-screen) .panel,
     .screen:not(#home-screen) .ticket {
@@ -1119,7 +1124,7 @@
       box-shadow: 0 24px 90px rgba(0,0,0,.65);
     }
     .help-dialog::backdrop { background: rgba(2, 3, 10, 0.8); backdrop-filter: blur(8px); }
-    #help-title { color: #F7F5F0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+    #help-title { color: #F7F5F0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
 
     @media (max-width: 767px) {
       .home-header { height: 64px; padding-inline: 1rem; }
@@ -1142,9 +1147,9 @@
         background: radial-gradient(ellipse, rgba(7, 8, 17, 0.74) 0%, rgba(7, 8, 17, 0.57) 42%, transparent 76%);
       }
       #home-screen .hero-eyebrow { justify-content: center; }
-      #home-screen .hero-eyebrow { font-size: 0.54rem; letter-spacing: 0.14em; }
-      #home-screen .hero-title { font-size: clamp(3.2rem, 13.3vw, 5.2rem); line-height: 0.9; }
-      #home-screen .hero-steps { margin-top: 1.15rem; font-size: 0.6rem; letter-spacing: 0.15em; }
+      #home-screen .hero-eyebrow { font-size: 0.54rem; letter-spacing: 0.08em; }
+      #home-screen .hero-title { font-size: clamp(3.2rem, 13.3vw, 5.2rem); line-height: 0.96; }
+      #home-screen .hero-steps { margin-top: 1.15rem; font-size: 0.6rem; letter-spacing: 0.08em; }
       #home-screen .hero-description { max-width: 39ch; font-size: 0.95rem; line-height: 1.65; }
       #home-screen .hero-actions { justify-content: center; margin-top: 1.3rem; gap: 0.6rem 1rem; }
       #home-screen .btn-solid > span { min-height: 48px; padding: 0.7rem 1rem; font-size: 0.66rem; }
@@ -1413,9 +1418,9 @@
 
       <!-- Panel izquierdo (hoja inferior en móvil): búsqueda y filtros -->
       <aside id="explore-filters" class="panel p-5" aria-label="Buscar y filtrar">
-        <div class="flex items-center justify-between mb-4 lg:hidden">
+        <div class="flex items-center justify-between mb-4">
           <p class="font-display font-bold text-lg">Buscar y filtrar</p>
-          <button type="button" data-close-filters class="icon-btn" aria-label="Cerrar búsqueda y filtros"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <button type="button" data-close-filters id="collapse-filters" class="icon-btn" aria-label="Plegar filtros" aria-controls="explore-filters" aria-expanded="true"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
         </div>
 
         <label for="planet-search" class="label-mono block mb-2">Planeta o sistema</label>
@@ -1452,6 +1457,20 @@
               <span class="block text-xs text-titanio/60 leading-snug">Nuestro vecindario cercano</span>
             </span>
           </label>
+          <label for="planet-count-filter" class="block mt-4">
+            <span class="label-mono block mb-2">Planetas confirmados por sistema</span>
+            <select id="planet-count-filter" class="field !pl-3" data-filter="planetCount">
+              <option value="">Todos los sistemas</option>
+              <option value="2+">2 o más planetas</option>
+            </select>
+          </label>
+          <p id="planet-count-summary" class="mt-1 text-xs text-titanio/60" aria-live="polite"></p>
+          <label for="planet-type-filter" class="block mt-4">
+            <span class="label-mono block mb-2">Tipo de planeta</span>
+            <select id="planet-type-filter" class="field !pl-3" data-filter="planetType">
+              <option value="">Todos los tipos</option>
+            </select>
+          </label>
         </fieldset>
 
         <fieldset class="mt-6">
@@ -1466,16 +1485,23 @@
         </div>
       </aside>
 
-      <!-- Panel derecho: planeta seleccionado -->
+      <!-- Panel derecho: información del sistema seleccionado -->
       <aside id="explore-selected" class="panel p-5" aria-label="Planeta seleccionado" aria-live="polite">
+        <div class="flex items-center justify-between mb-3">
+          <p class="label-mono text-plasma">Información seleccionada</p>
+          <button type="button" id="collapse-selected" class="icon-btn" aria-label="Plegar ficha" aria-controls="explore-selected" aria-expanded="true"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+        </div>
         <div id="selected-body">
           <p class="text-sm text-titanio/70">Haz clic en un punto del mapa o busca un planeta para ver sus datos.</p>
         </div>
       </aside>
 
       <!-- Controles móviles -->
-      <button type="button" id="open-filters" class="lg:hidden absolute top-3 left-3 z-30 icon-btn !w-auto px-3 gap-2 flex items-center font-mono text-xs uppercase tracking-[0.14em]">
+      <button type="button" id="open-filters" hidden class="absolute top-3 left-3 z-30 icon-btn !w-auto px-3 gap-2 flex items-center font-mono text-xs uppercase tracking-[0.14em]" aria-controls="explore-filters" aria-expanded="false">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar y filtrar <span id="mobile-count" class="text-cian tabular"></span>
+      </button>
+      <button type="button" id="restore-selected" hidden class="icon-btn !w-auto px-3 gap-2 flex items-center font-mono text-xs uppercase tracking-[0.14em]" aria-controls="explore-selected" aria-expanded="false">
+        <i class="fa-solid fa-id-card" aria-hidden="true"></i> Mostrar ficha
       </button>
 
       <!-- Controles de cámara -->
@@ -1484,8 +1510,10 @@
         <button type="button" class="icon-btn hidden lg:grid" data-zoom="out" aria-label="Alejar"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn" data-zoom="reset" aria-label="Volver a la vista general"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
       </div>
-      <p class="hidden lg:block absolute bottom-4 left-[332px] z-20 font-mono text-[0.72rem] leading-relaxed text-titanio/60 pointer-events-none">
-        arrastrar = girar · rueda = acercar · clic derecho = mover<br>clic en un punto = ver sus datos
+      <p class="hidden lg:block absolute bottom-4 left-[332px] right-[362px] z-20 font-mono text-[0.72rem] leading-relaxed text-titanio/60 pointer-events-none">
+        Arrastra el fondo del mapa para girar la vista · usa la rueda del ratón para acercar o alejar<br>
+        Mantén pulsado el botón derecho y arrastra para desplazar la vista<br>
+        Haz clic en un planeta o estrella para seleccionarlo y ver sus datos
       </p>
     </div>
 
@@ -1496,7 +1524,7 @@
   <!-- ==========================================
        03 · COMPARAR (comparar)
        ========================================== -->
-  <section id="compare-screen" aria-label="Comparar planetas" class="screen screen-hidden absolute inset-0 z-10 bg-night flex flex-col" inert>
+  <section id="compare-screen" aria-label="Comparar cuerpos" class="screen screen-hidden absolute inset-0 z-10 bg-night flex flex-col" inert>
     <header class="relative z-40 flex items-center justify-between gap-4 px-4 sm:px-6 h-14 border-b border-titanio/15 bg-night">
       <a href="#/" class="flex items-center gap-3" aria-label="Pizza Planet, volver al inicio">
         <svg viewBox="0 0 40 40" class="w-7 h-7" aria-hidden="true">
@@ -1507,7 +1535,7 @@
         </svg>
         <span class="font-display font-black tracking-[0.12em] text-sm sm:text-base">PIZZA PLANET</span>
       </a>
-      <h1 class="hidden md:block font-mono text-xs uppercase tracking-[0.22em] text-titanio/70">Comparar planetas</h1>
+      <h1 class="hidden md:block font-mono text-xs uppercase tracking-[0.22em] text-titanio/70">Comparar cuerpos</h1>
       <div class="flex items-center gap-4">
         <span class="hidden sm:inline font-mono text-xs tracking-[0.18em] text-titanio/55 tabular" aria-label="Paso 3 de 5">03 / 05</span>
         <button type="button" data-open-help class="cut w-10 h-10 grid place-items-center bg-titanio/10 hover:bg-titanio/20 font-display font-bold text-sm transition-colors" style="--cut:8px" aria-label="¿Cómo funciona?">?</button>
@@ -1518,10 +1546,10 @@
       <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-5 lg:py-7 flex flex-col gap-5 min-h-full">
         <div class="relative z-30">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
-            <label for="compare-search" class="label-mono">Planetas a comparar</label>
+            <label for="compare-search" class="label-mono">Cuerpos a comparar</label>
             <span id="compare-count" class="font-mono text-xs tracking-[0.14em] text-titanio/60 tabular"></span>
           </div>
-          <ul id="compare-chips" class="flex flex-wrap gap-2 mb-2 empty:hidden" aria-label="Planetas en la comparación"></ul>
+          <ul id="compare-chips" class="flex flex-wrap gap-2 mb-2 empty:hidden" aria-label="Cuerpos en la comparación"></ul>
           <div class="relative">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-titanio/55 text-sm" aria-hidden="true"></i>
             <input id="compare-search" type="search" class="field" placeholder="Añade un planeta por nombre" autocomplete="off" spellcheck="false" aria-controls="compare-results" aria-expanded="false">
@@ -1531,10 +1559,10 @@
 
         <div class="panel relative flex-1 min-h-[300px] lg:min-h-[360px] flex flex-col" style="--cut:16px">
           <div class="flex flex-wrap items-center justify-between gap-3 px-4 pt-3">
-            <p class="label-mono">Misma escala · diámetros reales</p>
+            <p class="label-mono">Misma escala · tamaños a escala · renders ilustrativos</p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
               <label class="flex items-center gap-2 text-sm text-titanio/85 cursor-pointer">
-                <input type="checkbox" id="compare-earth" class="check" checked> Incluir la Tierra
+                <input type="checkbox" id="compare-reference" class="check" checked> <span id="compare-reference-label">Incluir la Tierra</span>
               </label>
               <label class="flex items-center gap-2 text-sm text-titanio/85 cursor-pointer">
                 <input type="checkbox" id="compare-overlay" class="check"> Superponer contornos
@@ -1694,7 +1722,7 @@
         <dl class="mt-4 space-y-4">
           <div><dt class="font-medium">Zona habitable (aproximación)</dt><dd class="text-titanio/75">El planeta recibe entre 0.25 y 1.5 veces la luz que recibe la Tierra (<code class="font-mono">pl_insol</code>). Es un criterio simplificado: no considera atmósfera ni tipo de estrella.</dd></div>
           <div><dt class="font-medium">Terrestre</dt><dd class="text-titanio/75">Radio de hasta 1.6 veces el de la Tierra (<code class="font-mono">pl_rade</code>).</dd></div>
-          <div><dt class="font-medium">Tipo por tamaño</dt><dd class="text-titanio/75">Rocoso hasta 1.6 R⊕ · mini-Neptuno hasta 4 · tipo Neptuno hasta 10 · gigante gaseoso por encima. Es una clasificación aproximada.</dd></div>
+          <div><dt class="font-medium">Tipo planetario (clasificación aproximada)</dt><dd class="text-titanio/75">El catálogo no incluye un tipo planetario como categoría: se estima aquí a partir del radio (<code class="font-mono">pl_rade</code>). Rocoso hasta 1.6 R⊕ · mini-Neptuno hasta 4 · tipo Neptuno hasta 10 · gigante gaseoso por encima. Si falta el radio, se muestra «Tamaño sin dato». La insolación se informa por separado y no cambia esta clasificación.</dd></div>
           <div><dt class="font-medium">Masa calculada</dt><dd class="text-titanio/75">Si <code class="font-mono">pl_bmassprov</code> dice «M-R relationship», el archivo estimó la masa a partir del radio: se marca con ≈.</dd></div>
           <div><dt class="font-medium">Gravedad</dt><dd class="text-titanio/75">Masa ÷ radio², en unidades terrestres. Siempre es un valor calculado.</dd></div>
           <div><dt class="font-medium">Posición en el mapa 3D</dt><dd class="text-titanio/75">Ascensión recta y declinación (<code class="font-mono">ra</code>, <code class="font-mono">dec</code>) dan la dirección; la distancia (<code class="font-mono">sy_dist</code>, en pársecs × 3.26 = años luz) va en escala logarítmica para que quepan desde 4 hasta más de 27,000 años luz. Las estrellas de fondo y las órbitas de los sistemas son ilustrativas.</dd></div>
@@ -1730,10 +1758,11 @@
     const planetByName = new Map();
     const systems = new Map();     // hostname -> planetas del sistema
     let selectedPlanet = null;
+    let systemSelection = 'planet';
     let pendingSelection = null;
     let solutionsReady = false;
     const datasetInfo = { confirmed: null, solutions: null };
-    const filters = { query: '', method: '', terrestre: false, habitable: false, cercanos: false };
+    const filters = { query: '', method: '', terrestre: false, habitable: false, cercanos: false, planetCount: '', planetType: '' };
 
     // ----------------------------------------------------
     // 1. NAVEGACIÓN ENTRE PANTALLAS (rutas con hash)
@@ -1741,7 +1770,7 @@
     const SCREENS = {
       inicio: { element: document.getElementById('home-screen'), title: 'Pizza Planet · Exoplanetas de la NASA en 3D' },
       explorar: { element: document.getElementById('viz-screen'), title: 'Explorar 3D · Pizza Planet' },
-      comparar: { element: document.getElementById('compare-screen'), title: 'Comparar planetas · Pizza Planet' },
+      comparar: { element: document.getElementById('compare-screen'), title: 'Comparar cuerpos · Pizza Planet' },
       tiempo: { element: document.getElementById('timeline-screen'), title: 'Descubrimientos en el tiempo · Pizza Planet' },
       ficha: { element: document.getElementById('ficha-screen'), title: 'Ficha · Pizza Planet' },
       fuentes: { element: document.getElementById('fuentes-screen'), title: 'Fuentes y metodología · Pizza Planet' }
@@ -2098,11 +2127,92 @@
       if (radius <= 10) return 'Tipo Neptuno';
       return 'Gigante gaseoso';
     }
-    function temperatureClass(insol) {
-      if (insol === null) return null;
-      if (insol > 1.5) return 'caliente';
-      if (insol >= 0.25) return 'templado';
-      return 'frío';
+    function planetComparisonReference(planet) {
+      const type = sizeClass(planet.radius);
+      if (type === 'Gigante gaseoso') return 'Júpiter';
+      if (type === 'Mini-Neptuno' || type === 'Tipo Neptuno') return 'Neptuno';
+      return 'la Tierra';
+    }
+    const PLANET_TYPE_ORDER = [
+      'Rocoso',
+      'Mini-Neptuno',
+      'Tipo Neptuno',
+      'Gigante gaseoso',
+      'Tamaño sin dato'
+    ];
+    function planetType(planet) {
+      return sizeClass(planet.radius) || 'Tamaño sin dato';
+    }
+    function planetRenderSeed(name) {
+      let hash = 2166136261;
+      for (const character of name) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+      return hash >>> 0;
+    }
+    const PLANET_RENDER_PALETTES = {
+      'Rocoso': [
+        { highlight: '#B9D7DE', base: '#607D8A', shadow: '#263A48', feature: '#D5B895', accent: '#E8D3AD' },
+        { highlight: '#D6D39E', base: '#887C54', shadow: '#3D4438', feature: '#B89C70', accent: '#D8C78E' },
+        { highlight: '#F4C190', base: '#B76848', shadow: '#542F36', feature: '#E6A75F', accent: '#F1D19A' }
+      ],
+      'Mini-Neptuno': [
+        { highlight: '#B3C9ED', base: '#627BAE', shadow: '#292C5C', feature: '#A8A5E8', accent: '#D7D1FF' },
+        { highlight: '#9DE4ED', base: '#388FA8', shadow: '#163B68', feature: '#57BED0', accent: '#C4F1F1' },
+        { highlight: '#F3A9D0', base: '#A94789', shadow: '#4B235E', feature: '#E876B3', accent: '#FFD0CF' }
+      ],
+      'Tipo Neptuno': [
+        { highlight: '#A9DDF0', base: '#416BA3', shadow: '#1C2F66', feature: '#7295CF', accent: '#D2EEFF' },
+        { highlight: '#94E8F4', base: '#287DB2', shadow: '#142C70', feature: '#55B9DD', accent: '#C7F5FF' },
+        { highlight: '#F2A9BA', base: '#A24F83', shadow: '#412857', feature: '#D97592', accent: '#FFD0C9' }
+      ],
+      'Gigante gaseoso': [
+        { highlight: '#B7C7E7', base: '#58698E', shadow: '#292C52', feature: '#8D98BC', accent: '#D2D8EC' },
+        { highlight: '#F4DFB9', base: '#C28B55', shadow: '#633F38', feature: '#A95E46', accent: '#F5D4A1' },
+        { highlight: '#FFE0A5', base: '#D56B42', shadow: '#5D2838', feature: '#9E3F47', accent: '#FFC477' }
+      ]
+    };
+    function planetSurfaceSvg(planet, cx, cy, radius, id, outline) {
+      const type = sizeClass(planet.radius) || 'Rocoso';
+      const palette = PLANET_RENDER_PALETTES[type];
+      let heat = 1;
+      if (planet.eqt !== null) heat = planet.eqt < 200 ? 0 : planet.eqt > 700 ? 2 : 1;
+      else if (planet.insol !== null) heat = planet.insol < 0.25 ? 0 : planet.insol > 1.5 ? 2 : 1;
+      const colors = palette[heat];
+      let seed = planetRenderSeed(planet.name);
+      const random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const gravity = planet.mass !== null && planet.radius > 0 ? planet.mass / planet.radius ** 2 : 1;
+      const featureCount = Math.max(3, Math.min(8, 3 + Math.round(Math.log2(Math.max(gravity, 0.25)))));
+      const starLight = planet.starTemp === null ? colors.highlight : planet.starTemp > 6500 ? '#E6E9FF' : planet.starTemp < 4000 ? '#FFE0AF' : '#FFF8E8';
+      const texture = type === 'Rocoso'
+        ? Array.from({ length: featureCount }, () => {
+            const x = cx + (random() - 0.5) * radius * 1.5;
+            const y = cy + (random() - 0.5) * radius * 1.5;
+            const size = radius * (0.06 + random() * 0.12);
+            return `<circle cx="${x}" cy="${y}" r="${size}" fill="${colors.feature}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${size * .72}" fill="none" stroke="${colors.accent}" stroke-opacity=".42" stroke-width="${Math.max(0.7, radius * .018)}"/>`;
+          }).join('')
+        : Array.from({ length: featureCount }, (_, index) => {
+            const y = cy - radius * .78 + index * radius * 1.56 / featureCount;
+            const height = radius * (.045 + random() * .075);
+            const opacity = 0.22 + random() * 0.3;
+            return `<path d="M${cx - radius} ${y} Q${cx - radius * .35} ${y - height} ${cx + radius * .12} ${y + height * .25} T${cx + radius} ${y}" fill="none" stroke="${index % 2 ? colors.feature : colors.accent}" stroke-opacity="${opacity}" stroke-width="${height}" stroke-linecap="round"/>`;
+          }).join('');
+      const storms = Array.from({ length: type === 'Gigante gaseoso' ? 2 : 1 }, () => {
+        const x = cx + (random() - 0.5) * radius * 0.9;
+        const y = cy + (random() - 0.5) * radius * 0.8;
+        const size = radius * (0.08 + random() * 0.1);
+        return `<ellipse cx="${x}" cy="${y}" rx="${size}" ry="${size * .55}" fill="${colors.feature}" opacity=".62"/><ellipse cx="${x - size * .12}" cy="${y - size * .12}" rx="${size * .58}" ry="${size * .2}" fill="${colors.accent}" opacity=".45"/>`;
+      }).join('');
+      const highlight = planet.starTemp === null ? '' : `<ellipse cx="${cx - radius * .28}" cy="${cy - radius * .4}" rx="${radius * .25}" ry="${radius * .09}" transform="rotate(-28 ${cx - radius * .28} ${cy - radius * .4})" fill="${starLight}" opacity=".3"/>`;
+      return `<defs>
+        <radialGradient id="${id}-surface" cx="30%" cy="24%" r="82%"><stop offset="0" stop-color="${starLight}"/><stop offset=".5" stop-color="${colors.base}"/><stop offset="1" stop-color="${colors.shadow}"/></radialGradient>
+        <linearGradient id="${id}-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#020713" stop-opacity=".34"/></linearGradient>
+        <clipPath id="${id}-clip"><circle cx="${cx}" cy="${cy}" r="${radius}"/></clipPath>
+      </defs>
+      <circle cx="${cx}" cy="${cy}" r="${radius}" fill="url(#${id}-surface)"/>
+      <g clip-path="url(#${id}-clip)">${texture}${storms}${highlight}<circle cx="${cx}" cy="${cy}" r="${radius}" fill="url(#${id}-shade)"/></g>
+      <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${outline}" stroke-width="${Math.min(3, Math.max(1.2, radius * .035))}"/>`;
     }
     function formatDistance(distanceLy) {
       if (distanceLy === null) return null;
@@ -2120,12 +2230,52 @@
     const selectedBody = document.getElementById('selected-body');
     const clearButton = document.getElementById('clear-filters');
     const mapStatus = document.getElementById('map-status');
+    const openFiltersButton = document.getElementById('open-filters');
+    const collapseFiltersButton = document.getElementById('collapse-filters');
+    const collapseSelectedButton = document.getElementById('collapse-selected');
+    const restoreSelectedButton = document.getElementById('restore-selected');
+
+    function syncPanelControls() {
+      const filtersOpen = compactLayout.matches
+        ? filtersPanel.classList.contains('is-open')
+        : !filtersPanel.classList.contains('is-collapsed');
+      openFiltersButton.hidden = filtersOpen;
+      openFiltersButton.setAttribute('aria-expanded', String(filtersOpen));
+      collapseFiltersButton.setAttribute('aria-expanded', String(filtersOpen));
+
+      const selectedOpen = !selectedPanel.classList.contains('is-collapsed');
+      restoreSelectedButton.hidden = selectedOpen;
+      collapseSelectedButton.setAttribute('aria-expanded', String(selectedOpen));
+    }
+
+    syncPanelControls();
+    window.addEventListener('resize', syncPanelControls);
 
     function buildFilterControls() {
       const count = (predicate) => numberFormat.format(positioned.filter(predicate).length);
       document.querySelector('[data-count="terrestre"]').textContent = count((planet) => planet.terrestrial === true);
       document.querySelector('[data-count="habitable"]').textContent = count((planet) => planet.habitableZone === true);
       document.querySelector('[data-count="cercanos"]').textContent = count((planet) => planet.distanceLy < 100);
+
+      const planetCountFilter = document.getElementById('planet-count-filter');
+      const maxSystemPlanets = Math.max(0, ...[...systems.values()].map((members) => members.length));
+      for (let count = 2; count <= maxSystemPlanets; count++) {
+        const option = document.createElement('option');
+        option.value = String(count);
+        option.textContent = `${count} planetas`;
+        planetCountFilter.append(option);
+      }
+      renderPlanetCountSummary();
+
+      const availablePlanetTypes = new Set(positioned.map(planetType));
+      const planetTypeFilter = document.getElementById('planet-type-filter');
+      for (const type of PLANET_TYPE_ORDER) {
+        if (!availablePlanetTypes.has(type)) continue;
+        const option = document.createElement('option');
+        option.value = type;
+        option.textContent = type;
+        planetTypeFilter.append(option);
+      }
 
       const methodCounts = new Map();
       for (const planet of positioned) methodCounts.set(planet.method, (methodCounts.get(planet.method) || 0) + 1);
@@ -2140,6 +2290,24 @@
         sorted.map(([method, total]) => option(method, methodLabel(method), total, shapeIcon(method))).join('');
     }
 
+    function renderPlanetCountSummary() {
+      const selectedCount = filters.planetCount;
+      const mappedHosts = new Set(positioned.map((planet) => planet.host));
+      const matchingSystems = [...mappedHosts].filter((host) => {
+        const members = systems.get(host) || [];
+        return !selectedCount ||
+        (selectedCount === '2+' ? members.length >= 2 : members.length === Number(selectedCount));
+      }).length;
+      const systemLabel = matchingSystems === 1 ? 'sistema representado' : 'sistemas representados';
+      const selectionLabel = selectedCount === '2+'
+        ? 'con 2 o más planetas'
+        : selectedCount
+          ? `con ${selectedCount} planetas`
+          : '';
+      document.getElementById('planet-count-summary').textContent =
+        `${numberFormat.format(matchingSystems)} ${systemLabel} en el mapa${selectionLabel ? ` ${selectionLabel}` : ''}`;
+    }
+
     function applyFilters() {
       const query = filters.query.toLocaleLowerCase('es');
       visiblePlanets = positioned.filter((planet) => (
@@ -2147,11 +2315,15 @@
         (!filters.terrestre || planet.terrestrial === true) &&
         (!filters.habitable || planet.habitableZone === true) &&
         (!filters.cercanos || planet.distanceLy < 100) &&
+        (!filters.planetCount || (filters.planetCount === '2+'
+          ? (systems.get(planet.host) || []).length >= 2
+          : (systems.get(planet.host) || []).length === Number(filters.planetCount))) &&
+        (!filters.planetType || planetType(planet) === filters.planetType) &&
         (!query || planet.name.toLocaleLowerCase('es').includes(query) || planet.host.toLocaleLowerCase('es').includes(query))
       ));
-      const active = Boolean(filters.query || filters.method || filters.terrestre || filters.habitable || filters.cercanos);
+      const active = Boolean(filters.query || filters.method || filters.terrestre || filters.habitable || filters.cercanos || filters.planetCount || filters.planetType);
       document.getElementById('filter-summary').textContent =
-        `${numberFormat.format(visiblePlanets.length)} de ${numberFormat.format(positioned.length)} en el mapa`;
+        `${numberFormat.format(visiblePlanets.length)} de ${numberFormat.format(positioned.length)} planetas en el mapa`;
       document.getElementById('mobile-count').textContent = active ? numberFormat.format(visiblePlanets.length) : '';
       clearButton.hidden = !active;
       if (!webglUnavailable) {
@@ -2198,22 +2370,42 @@
     filtersPanel.addEventListener('change', (event) => {
       // El buscador también emite "change" al perder el foco: ignorarlo, o la lista se redibuja a mitad del clic.
       const input = event.target;
-      if (input.dataset.filter) filters[input.dataset.filter] = input.checked;
+      if (input.dataset.filter) filters[input.dataset.filter] = input.type === 'checkbox' ? input.checked : input.value;
       else if (input.name === 'method') filters.method = input.value;
       else return;
+      renderPlanetCountSummary();
       applyFilters();
     });
     clearButton.addEventListener('click', () => {
-      Object.assign(filters, { query: '', method: '', terrestre: false, habitable: false, cercanos: false });
+      Object.assign(filters, { query: '', method: '', terrestre: false, habitable: false, cercanos: false, planetCount: '', planetType: '' });
       searchInput.value = '';
-      filtersPanel.querySelectorAll('[data-filter]').forEach((input) => { input.checked = false; });
+      filtersPanel.querySelectorAll('input[data-filter]').forEach((input) => { input.checked = false; });
+      filtersPanel.querySelector('[data-filter="planetCount"]').value = '';
+      filtersPanel.querySelector('[data-filter="planetType"]').value = '';
       filtersPanel.querySelector('input[name="method"][value=""]').checked = true;
+      renderPlanetCountSummary();
       applyFilters();
     });
 
-    function openFilters() { filtersPanel.classList.add('is-open'); }
-    function closeFilters() { filtersPanel.classList.remove('is-open'); }
-    document.getElementById('open-filters').addEventListener('click', () => { openFilters(); searchInput.focus({ preventScroll: true }); });
+    function openFilters() {
+      filtersPanel.classList.remove('is-collapsed');
+      filtersPanel.classList.add('is-open');
+      syncPanelControls();
+    }
+    function closeFilters() {
+      filtersPanel.classList.remove('is-open');
+      filtersPanel.classList.add('is-collapsed');
+      syncPanelControls();
+    }
+    openFiltersButton.addEventListener('click', () => { openFilters(); searchInput.focus({ preventScroll: true }); });
+    collapseSelectedButton.addEventListener('click', () => {
+      selectedPanel.classList.add('is-collapsed');
+      syncPanelControls();
+    });
+    restoreSelectedButton.addEventListener('click', () => {
+      selectedPanel.classList.remove('is-collapsed');
+      syncPanelControls();
+    });
     document.querySelectorAll('[data-close-filters]').forEach((button) => button.addEventListener('click', closeFilters));
 
     // ----------------------------------------------------
@@ -2234,13 +2426,9 @@
       }
       const r = sizes[kind];
       const ring = planet.habitableZone ? `<ellipse cx="40" cy="40" rx="${r + 12}" ry="${(r + 12) * 0.26}" transform="rotate(-16 40 40)" fill="none" stroke="#8AE2BB" stroke-width="2"/>` : '';
+      const id = `sel-${planetRenderSeed(planet.name).toString(36)}`;
       return `<svg viewBox="0 0 80 80" class="w-20 h-20 flex-none" aria-hidden="true">
-        <defs><clipPath id="sel-clip"><circle cx="40" cy="40" r="${r}"/></clipPath></defs>
-        <circle cx="40" cy="40" r="${r}" fill="#1a0a1d"/>
-        <g clip-path="url(#sel-clip)" stroke="#79D9F2" stroke-opacity=".45" stroke-width="1.5" fill="none">
-          <ellipse cx="40" cy="${40 - r * 0.45}" rx="${r * 1.3}" ry="${r * 0.14}"/><ellipse cx="40" cy="${40 + r * 0.1}" rx="${r * 1.3}" ry="${r * 0.18}"/><ellipse cx="40" cy="${40 + r * 0.55}" rx="${r * 1.3}" ry="${r * 0.12}"/>
-        </g>
-        <circle cx="40" cy="40" r="${r}" fill="none" stroke="#79D9F2" stroke-width="2.2"/>
+        ${planetSurfaceSvg(planet, 40, 40, r, id, '#79D9F2')}
         ${ring}
       </svg>`;
     }
@@ -2248,9 +2436,12 @@
     function renderSelected() {
       const planet = selectedPlanet;
       if (!planet) return;
-      const kind = sizeClass(planet.radius);
-      const temperature = temperatureClass(planet.insol);
-      const classLine = [kind || 'Tamaño sin dato', temperature].filter(Boolean).join(' · ');
+      if (systemSelection === 'star') {
+        renderStarDetails();
+        return;
+      }
+      selectedPanel.setAttribute('aria-label', 'Planeta seleccionado');
+      const classLine = planetType(planet);
       const siblings = (systems.get(planet.host) || []).slice().sort((a, b) => (a.orbit ?? a.period ?? Infinity) - (b.orbit ?? b.period ?? Infinity));
       const badges = [];
       if (planet.habitableZone) badges.push('<span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-acido/60 text-acido font-mono text-[0.7rem] uppercase tracking-[0.12em]" title="Criterio: insolación entre 0.25 y 1.5 veces la terrestre">Zona habitable ≈</span>');
@@ -2263,7 +2454,6 @@
           : 'Sin soluciones relacionadas en PS';
 
       selectedBody.innerHTML = `
-        <h2 class="hidden lg:block label-mono text-plasma mb-3">Seleccionado</h2>
         <div class="flex items-center gap-4">
           ${planetIllustration(planet)}
           <div class="min-w-0">
@@ -2285,13 +2475,14 @@
         </dl>
         <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a href="#/ficha/${encodeURIComponent(planet.name)}" class="btn-solid"><span class="!py-3 !px-4 !text-[0.78rem]">Abrir ficha <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg></span></a>
-          <a href="#/comparar/${encodeURIComponent(planet.name)}" class="link-wavy text-sm">Comparar con la Tierra</a>
+          <a href="#/comparar/${encodeURIComponent(planet.name)}" class="link-wavy text-sm">Comparar con ${escapeHTML(planetComparisonReference(planet))}</a>
         </div>
 
         <div class="sel-extra">
           <div class="mt-5 pt-4 border-t border-titanio/15">
             <p class="label-mono">Sistema ${escapeHTML(planet.host)}</p>
-            <p class="mt-1 text-xs text-titanio/60">${siblings.length === 1 ? '1 planeta conocido' : `${siblings.length} planetas conocidos`}${siblings.length > 1 && planet.position ? ' · órbitas ilustrativas en el mapa' : ''}</p>
+            <p class="mt-1 text-xs text-titanio/60">${siblings.length === 1 ? '1 planeta conocido' : `${siblings.length} planetas conocidos`}${planet.position ? ` · ${siblings.length === 1 ? 'órbita ilustrativa' : 'órbitas ilustrativas'} en el mapa` : ''}</p>
+            <button type="button" class="mt-2 text-sm text-cian hover:underline underline-offset-4" data-system-star>Ver estrella del sistema</button>
             ${siblings.length > 1 ? `<ul class="mt-2 grid grid-cols-2 gap-1">${siblings.map((sibling) => `
               <li><button type="button" class="result-btn !py-1.5 text-sm ${sibling === planet ? 'text-plasma' : 'text-titanio/85'}" data-sibling="${escapeHTML(sibling.name)}" aria-current="${sibling === planet}">${escapeHTML(sibling.name)}</button></li>`).join('')}</ul>` : ''}
           </div>
@@ -2303,7 +2494,50 @@
       `;
     }
 
+    function renderStarDetails() {
+      const planet = selectedPlanet;
+      if (!planet) return;
+      const siblings = systems.get(planet.host) || [];
+      selectedPanel.setAttribute('aria-label', 'Estrella seleccionada');
+      selectedBody.innerHTML = `
+        <div class="flex items-center gap-4">
+          <span class="w-16 h-16 flex-none rounded-full border border-titanio/70 bg-titanio/10 shadow-[0_0_24px_rgba(244,241,232,0.22)]" aria-hidden="true"></span>
+          <div class="min-w-0">
+            <p class="font-display font-bold text-[1.45rem] leading-tight break-words">${escapeHTML(planet.host)}</p>
+            <p class="mt-1 text-sm text-titanio/75">${planet.starType ? escapeHTML(planet.starType) : 'Tipo espectral sin dato'}</p>
+          </div>
+        </div>
+        <dl class="mt-4 space-y-2 text-sm">
+          <div class="data-row"><dt>Tipo espectral</dt><span class="leader" aria-hidden="true"></span><dd class="font-mono tabular text-titanio">${planet.starType ? escapeHTML(planet.starType) : '<span class="text-titanio/55">sin dato</span>'}</dd></div>
+          ${valueRow('Temperatura', planet.starTemp, 'K', { digits: 0 })}
+          ${valueRow('Radio', planet.starRadius, 'R☉')}
+          ${valueRow('Masa', planet.starMass, 'M☉')}
+          ${valueRow('Estrellas en el sistema', planet.starCount, '')}
+          ${valueRow('Distancia', planet.distanceLy, 'años luz', { digits: planet.distanceLy !== null && planet.distanceLy < 10 ? 1 : 0 })}
+        </dl>
+        <div class="mt-5 pt-4 border-t border-titanio/15">
+          <p class="label-mono">Planetas conocidos · ${numberFormat.format(siblings.length)}</p>
+          <ul class="mt-2 grid grid-cols-2 gap-1">${siblings.map((sibling) => `
+            <li><button type="button" class="result-btn !py-1.5 text-sm ${sibling === planet ? 'text-plasma' : 'text-titanio/85'}" data-system-planet="${escapeHTML(sibling.name)}" aria-current="${sibling === planet}">${escapeHTML(sibling.name)}</button></li>`).join('')}</ul>
+        </div>
+        <a href="#/comparar/${encodeURIComponent(planet.name)}" class="mt-4 inline-flex text-sm text-cian hover:underline underline-offset-4">Comparar estrella con el Sol</a>
+        <button type="button" data-toggle-details class="lg:hidden mt-3 w-full py-2 font-mono text-xs uppercase tracking-[0.16em] text-cian border-t border-titanio/15">${selectedPanel.classList.contains('is-expanded') ? 'Menos datos' : 'Más datos'}</button>
+      `;
+    }
+
+    function showStarDetails() {
+      if (!selectedPlanet) return;
+      systemSelection = 'star';
+      renderSelected();
+    }
+
     selectedPanel.addEventListener('click', (event) => {
+      if (event.target.closest('[data-system-star]')) { showStarDetails(); return; }
+      const systemPlanet = event.target.closest('[data-system-planet]');
+      if (systemPlanet) {
+        selectPlanet(planetByName.get(systemPlanet.dataset.systemPlanet), { fly: false });
+        return;
+      }
       const sibling = event.target.closest('[data-sibling]');
       if (sibling) { selectPlanet(planetByName.get(sibling.dataset.sibling), { fly: true }); return; }
       if (event.target.closest('[data-toggle-details]')) {
@@ -2315,9 +2549,11 @@
     function selectPlanet(planet, { fly = false, updateHash = true } = {}) {
       if (!planet) return;
       selectedPlanet = planet;
+      systemSelection = 'planet';
       renderSelected();
       renderResults();
       updateSelectionGraphics();
+      renderPlanetPoints();
       if (fly && planet.position) flyTo(planet.position, 22);
       if (updateHash && PLANET_SCREENS.includes(currentScreen)) history.replaceState(null, '', planetHash(currentScreen));
       renderTabs();
@@ -2327,38 +2563,237 @@
     }
 
     // ----------------------------------------------------
-    // 5b. COMPARAR (varios planetas, misma escala, con o sin la Tierra)
+    // 5b. COMPARAR (varios cuerpos, misma escala, con o sin referencia)
     // ----------------------------------------------------
     const compareStage = document.getElementById('compare-stage');
     const compareSearch = document.getElementById('compare-search');
     const compareResults = document.getElementById('compare-results');
     const compareOverlay = document.getElementById('compare-overlay');
-    const compareEarth = document.getElementById('compare-earth');
+    const compareReferenceToggle = document.getElementById('compare-reference');
+    const compareReferenceLabel = document.getElementById('compare-reference-label');
     const compareRefSelect = document.getElementById('compare-ref');
     const MINUS = '−';
     const MAX_COMPARE = 6;
-    const EARTH_COLOR = '#79D9F2';
+    const REFERENCE_COLOR = '#79D9F2';
     const COMPARE_COLORS = ['#FFD34F', '#79D9F2', '#8AE2BB', '#C0A2FF', '#FF7E90', '#F7F5F0'];
     const EARTH = { name: 'Tierra', isEarth: true, radius: 1, mass: 1, massCalculated: false, massProvenance: '', habitableZone: true, insol: 1, distanceLy: 0 };
+    const MERCURY = { name: 'Mercurio', isMercury: true, radius: 0.383, mass: 0.0553 };
+    const VENUS = { name: 'Venus', isVenus: true, radius: 0.949, mass: 0.815 };
+    const MOON = { name: 'Luna', isMoon: true, radius: 0.2724, mass: 0.0123 };
+    const MARS = { name: 'Marte', isMars: true, radius: 0.532, mass: 0.107 };
+    const JUPITER = { name: 'Júpiter', isJupiter: true, radius: 11.209, mass: 317.83, massCalculated: false, massProvenance: '', distanceLy: null };
+    const SATURN = { name: 'Saturno', isSaturn: true, radius: 9.449, mass: 95.16 };
+    const URANUS = { name: 'Urano', isUranus: true, radius: 4.007, mass: 14.54 };
+    const NEPTUNE = { name: 'Neptuno', isNeptune: true, radius: 3.883, mass: 17.147, massCalculated: false, massProvenance: '', distanceLy: null };
+    const SOLAR_RADIUS_EARTH = 109.076;
+    const SOLAR_MASS_EARTH = 332946;
+    const SUN = { name: 'Sol', isStar: true, radius: SOLAR_RADIUS_EARTH, mass: SOLAR_MASS_EARTH, massCalculated: false, massProvenance: '', distanceLy: null };
+    const SOLAR_SYSTEM_REFERENCES = [MERCURY, VENUS, EARTH, MOON, MARS, JUPITER, SATURN, URANUS, NEPTUNE, SUN];
     let compareExtras = [];      // planetas añadidos además del seleccionado
-    let compareRef = 'Tierra';   // nombre del cuerpo de referencia
+    let compareRef = null;
     let lastCompareKey = '';
+    let lastCompareTarget = null;
 
-    function comparePlanets() {
+    function compareEntities() {
       if (!selectedPlanet) return [];
       return [selectedPlanet, ...compareExtras.filter((planet) => planet !== selectedPlanet)].slice(0, MAX_COMPARE);
     }
+    function comparisonBody(entity) {
+      if (entity !== selectedPlanet || systemSelection !== 'star') return entity;
+      return {
+        ...entity,
+        name: entity.host,
+        isStar: true,
+        radius: entity.starRadius === null ? null : entity.starRadius * SOLAR_RADIUS_EARTH,
+        mass: entity.starMass === null ? null : entity.starMass * SOLAR_MASS_EARTH,
+        massCalculated: false,
+        massProvenance: ''
+      };
+    }
+    function defaultCompareReference() {
+      if (systemSelection === 'star') return SUN;
+      const type = sizeClass(selectedPlanet?.radius);
+      if (type === 'Gigante gaseoso') return JUPITER;
+      if (type === 'Mini-Neptuno' || type === 'Tipo Neptuno') return NEPTUNE;
+      return EARTH;
+    }
+    function selectedCompareReference() {
+      return SOLAR_SYSTEM_REFERENCES.find((body) => body.name === compareRef)
+        || compareEntities().map(comparisonBody).find((body) => body.name === compareRef)
+        || defaultCompareReference();
+    }
     function compareBodies() {
-      const list = comparePlanets().map((planet, index) => ({ planet, color: COMPARE_COLORS[index % COMPARE_COLORS.length] }));
-      return compareEarth.checked ? [{ planet: EARTH, color: EARTH_COLOR }, ...list] : list;
+      const list = compareEntities().map((entity, index) => ({
+        planet: comparisonBody(entity),
+        color: COMPARE_COLORS[index % COMPARE_COLORS.length]
+      }));
+      const reference = selectedCompareReference();
+      const alreadyCompared = list.some((body) => body.planet.name === reference.name);
+      return compareReferenceToggle.checked && !alreadyCompared
+        ? [{ planet: reference, color: REFERENCE_COLOR }, ...list]
+        : list;
     }
     function referenceBody(bodies) {
-      return bodies.find((body) => body.planet.name === compareRef) || bodies[0];
+      const selected = bodies.find((body) => body.planet.name === compareRef);
+      if (selected) return selected;
+      const solarReference = SOLAR_SYSTEM_REFERENCES.find((body) => body.name === compareRef);
+      return solarReference ? { planet: solarReference, color: REFERENCE_COLOR } : bodies[0];
     }
 
-    function compareBody(id, cx, baseline, r, color, outlineOnly, isEarth) {
+    function compareBody(id, cx, baseline, r, color, outlineOnly, planet) {
       const cy = baseline - r;
-      if (isEarth && !outlineOnly) {
+      if (planet.isStar && !outlineOnly) {
+        return `<g class="compare-body compare-star-body">
+          <defs><radialGradient id="${id}-star" cx="32%" cy="28%" r="76%">
+            <stop offset="0" stop-color="#FFF3B0"/><stop offset=".62" stop-color="#FFC65C"/><stop offset="1" stop-color="#D97732"/>
+          </radialGradient></defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-star)" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isJupiter && !outlineOnly) {
+        return `<g class="compare-body compare-jupiter-body">
+          <defs>
+            <radialGradient id="${id}-jupiter" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#F7E5C5"/><stop offset=".62" stop-color="#D6A36D"/><stop offset="1" stop-color="#8E513B"/>
+            </radialGradient>
+            <clipPath id="${id}-jupiter-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-jupiter)"/>
+          <g clip-path="url(#${id}-jupiter-clip)">
+            <rect x="${cx - r}" y="${cy - r * .62}" width="${2 * r}" height="${r * .16}" fill="#B56B4A" opacity=".8"/>
+            <rect x="${cx - r}" y="${cy - r * .37}" width="${2 * r}" height="${r * .1}" fill="#F2D7AD" opacity=".75"/>
+            <rect x="${cx - r}" y="${cy - r * .12}" width="${2 * r}" height="${r * .2}" fill="#A85F43" opacity=".72"/>
+            <rect x="${cx - r}" y="${cy + r * .2}" width="${2 * r}" height="${r * .12}" fill="#F0D8B5" opacity=".72"/>
+            <rect x="${cx - r}" y="${cy + r * .43}" width="${2 * r}" height="${r * .13}" fill="#A85F43" opacity=".68"/>
+            <ellipse cx="${cx + r * .34}" cy="${cy + r * .12}" rx="${r * .2}" ry="${r * .11}" fill="#B94E39" stroke="#E9B47D" stroke-width="${Math.max(1, r * .025)}"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isNeptune && !outlineOnly) {
+        return `<g class="compare-body compare-neptune-body">
+          <defs>
+            <radialGradient id="${id}-neptune" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#83E8FF"/><stop offset=".58" stop-color="#247FC6"/><stop offset="1" stop-color="#102B74"/>
+            </radialGradient>
+            <clipPath id="${id}-neptune-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-neptune)"/>
+          <g clip-path="url(#${id}-neptune-clip)">
+            <rect x="${cx - r}" y="${cy - r * .48}" width="${2 * r}" height="${r * .1}" fill="#164D9B" opacity=".7"/>
+            <rect x="${cx - r}" y="${cy - r * .08}" width="${2 * r}" height="${r * .12}" fill="#58B9E6" opacity=".55"/>
+            <rect x="${cx - r}" y="${cy + r * .3}" width="${2 * r}" height="${r * .09}" fill="#174889" opacity=".68"/>
+            <ellipse cx="${cx - r * .28}" cy="${cy - r * .12}" rx="${r * .2}" ry="${r * .12}" fill="#12396E" opacity=".9"/>
+            <path d="M${cx - r * .58} ${cy + r * .5} Q${cx - r * .2} ${cy + r * .34} ${cx + r * .12} ${cy + r * .48}" fill="none" stroke="#C1F4FF" stroke-opacity=".72" stroke-width="${Math.max(1, r * .035)}" stroke-linecap="round"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isSaturn && !outlineOnly) {
+        return `<g class="compare-body compare-saturn-body">
+          <defs>
+            <radialGradient id="${id}-saturn" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#FFF1C9"/><stop offset=".62" stop-color="#DAB77C"/><stop offset="1" stop-color="#92704B"/>
+            </radialGradient>
+            <clipPath id="${id}-saturn-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+            <clipPath id="${id}-saturn-front-half"><rect x="${cx - r}" y="${cy}" width="${2 * r}" height="${r}"/></clipPath>
+          </defs>
+          <g fill="none" stroke-linecap="round">
+            <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.62}" ry="${r * .34}" stroke="#B99461" stroke-width="${r * .24}" opacity=".72"/>
+            <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.62}" ry="${r * .34}" stroke="#F0D8A7" stroke-width="${r * .12}" opacity=".75"/>
+            <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.34}" ry="${r * .27}" stroke="#8E704C" stroke-width="${r * .035}" opacity=".8"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-saturn)"/>
+          <g clip-path="url(#${id}-saturn-clip)">
+            <path d="M${cx - r} ${cy - r * .38} Q${cx} ${cy - r * .48} ${cx + r} ${cy - r * .34}" fill="none" stroke="#B9915F" stroke-width="${r * .15}" opacity=".62"/>
+            <path d="M${cx - r} ${cy + r * .04} Q${cx} ${cy - r * .04} ${cx + r} ${cy + r * .02}" fill="none" stroke="#F2D9A5" stroke-width="${r * .11}" opacity=".75"/>
+            <path d="M${cx - r} ${cy + r * .38} Q${cx} ${cy + r * .31} ${cx + r} ${cy + r * .4}" fill="none" stroke="#A98759" stroke-width="${r * .12}" opacity=".55"/>
+          </g>
+          <g clip-path="url(#${id}-saturn-clip)">
+            <g clip-path="url(#${id}-saturn-front-half)" fill="none" stroke-linecap="round">
+              <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.62}" ry="${r * .34}" stroke="#B99461" stroke-width="${r * .24}" opacity=".84"/>
+              <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.62}" ry="${r * .34}" stroke="#F0D8A7" stroke-width="${r * .12}" opacity=".88"/>
+              <ellipse cx="${cx}" cy="${cy - r * .18}" rx="${r * 1.34}" ry="${r * .27}" stroke="#8E704C" stroke-width="${r * .035}" opacity=".9"/>
+            </g>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isUranus && !outlineOnly) {
+        return `<g class="compare-body compare-uranus-body">
+          <defs>
+            <radialGradient id="${id}-uranus" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#D9FFF5"/><stop offset=".62" stop-color="#71CFCB"/><stop offset="1" stop-color="#307E99"/>
+            </radialGradient>
+            <clipPath id="${id}-uranus-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <ellipse cx="${cx}" cy="${cy - r * .12}" rx="${r * 1.42}" ry="${r * .2}" transform="rotate(-24 ${cx} ${cy})" fill="none" stroke="#A9E9DF" stroke-width="${Math.max(1, r * .075)}" opacity=".48"/>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-uranus)"/>
+          <g clip-path="url(#${id}-uranus-clip)">
+            <path d="M${cx - r} ${cy - r * .42} Q${cx} ${cy - r * .34} ${cx + r} ${cy - r * .45}" fill="none" stroke="#B7F1E8" stroke-width="${r * .09}" opacity=".42"/>
+            <path d="M${cx - r} ${cy - r * .02} Q${cx} ${cy + r * .04} ${cx + r} ${cy - r * .06}" fill="none" stroke="#3B9EAC" stroke-width="${r * .12}" opacity=".35"/>
+            <path d="M${cx - r} ${cy + r * .36} Q${cx} ${cy + r * .29} ${cx + r} ${cy + r * .4}" fill="none" stroke="#C1F4E7" stroke-width="${r * .08}" opacity=".36"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isVenus && !outlineOnly) {
+        return `<g class="compare-body compare-venus-body">
+          <defs>
+            <radialGradient id="${id}-venus" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#FFF3C9"/><stop offset=".62" stop-color="#E6B968"/><stop offset="1" stop-color="#A85B38"/>
+            </radialGradient>
+            <clipPath id="${id}-venus-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-venus)"/>
+          <g clip-path="url(#${id}-venus-clip)" fill="none" stroke-linecap="round">
+            <path d="M${cx - r} ${cy - r * .5} Q${cx} ${cy - r * .24} ${cx + r} ${cy - r * .42}" stroke="#FFF0C1" stroke-width="${r * .18}" opacity=".68"/>
+            <path d="M${cx - r} ${cy - r * .05} Q${cx} ${cy - r * .25} ${cx + r} ${cy - r * .02}" stroke="#B96A43" stroke-width="${r * .12}" opacity=".52"/>
+            <path d="M${cx - r} ${cy + r * .24} Q${cx} ${cy + r * .43} ${cx + r} ${cy + r * .2}" stroke="#FFE7A6" stroke-width="${r * .17}" opacity=".62"/>
+            <path d="M${cx - r} ${cy + r * .58} Q${cx} ${cy + r * .38} ${cx + r} ${cy + r * .55}" stroke="#C9824A" stroke-width="${r * .12}" opacity=".48"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isMars && !outlineOnly) {
+        return `<g class="compare-body compare-mars-body">
+          <defs>
+            <radialGradient id="${id}-mars" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#F5B67C"/><stop offset=".62" stop-color="#C45C3C"/><stop offset="1" stop-color="#6D2F32"/>
+            </radialGradient>
+            <clipPath id="${id}-mars-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-mars)"/>
+          <g clip-path="url(#${id}-mars-clip)">
+            <path d="M${cx - r * .95} ${cy - r * .03} Q${cx - r * .35} ${cy - r * .37} ${cx + r * .02} ${cy - r * .12} T${cx + r * .92} ${cy - r * .24} L${cx + r} ${cy + r * .22} Q${cx + r * .3} ${cy + r * .08} ${cx - r * .24} ${cy + r * .38} T${cx - r} ${cy + r * .22}Z" fill="#8F3E35" opacity=".58"/>
+            <ellipse cx="${cx - r * .27}" cy="${cy + r * .28}" rx="${r * .2}" ry="${r * .09}" fill="#E38B59" opacity=".72"/>
+            <path d="M${cx - r * .36} ${cy - r * .82} Q${cx} ${cy - r * .94} ${cx + r * .32} ${cy - r * .8} L${cx + r * .2} ${cy - r * .66} Q${cx} ${cy - r * .73} ${cx - r * .24} ${cy - r * .65}Z" fill="#F5E7CF" opacity=".88"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isMercury && !outlineOnly) {
+        return `<g class="compare-body compare-mercury-body">
+          <defs>
+            <radialGradient id="${id}-mercury" cx="30%" cy="24%" r="80%">
+              <stop offset="0" stop-color="#E3D7C8"/><stop offset=".62" stop-color="#A79B8D"/><stop offset="1" stop-color="#5F5E5B"/>
+            </radialGradient>
+            <clipPath id="${id}-mercury-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-mercury)"/>
+          <g clip-path="url(#${id}-mercury-clip)">
+            <g fill="#686762" fill-opacity=".42" stroke="#E8DDCE" stroke-opacity=".43" stroke-width="${Math.max(.7, r * .025)}">
+              <circle cx="${cx - r * .38}" cy="${cy - r * .22}" r="${r * .17}"/>
+              <circle cx="${cx + r * .28}" cy="${cy - r * .1}" r="${r * .11}"/>
+              <circle cx="${cx - r * .05}" cy="${cy + r * .35}" r="${r * .23}"/>
+              <circle cx="${cx + r * .54}" cy="${cy + r * .42}" r="${r * .08}"/>
+            </g>
+            <circle cx="${cx - r * .05}" cy="${cy + r * .35}" r="${r * .12}" fill="none" stroke="#D8CBBB" stroke-opacity=".48" stroke-width="${Math.max(.6, r * .018)}"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (planet.isEarth && !outlineOnly) {
         return `<g class="compare-body compare-earth-body">
           <defs>
             <radialGradient id="${id}-ocean" cx="32%" cy="28%" r="76%">
@@ -2387,6 +2822,26 @@
           </g>
         </g>`;
       }
+      if (planet.isMoon && !outlineOnly) {
+        return `<g class="compare-body compare-moon-body">
+          <defs>
+            <radialGradient id="${id}-moon" cx="32%" cy="28%" r="76%">
+              <stop offset="0" stop-color="#E6E4D9"/><stop offset=".68" stop-color="#AAA99F"/><stop offset="1" stop-color="#686B70"/>
+            </radialGradient>
+            <clipPath id="${id}-moon-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}-moon)"/>
+          <g clip-path="url(#${id}-moon-clip)" fill="none" stroke="#65676A" stroke-opacity=".58">
+            <circle cx="${cx - r * .24}" cy="${cy - r * .2}" r="${r * .16}" stroke-width="${Math.max(1, r * .035)}"/>
+            <circle cx="${cx + r * .3}" cy="${cy + r * .18}" r="${r * .12}" stroke-width="${Math.max(1, r * .03)}"/>
+            <circle cx="${cx - r * .06}" cy="${cy + r * .48}" r="${r * .08}" stroke-width="${Math.max(1, r * .025)}"/>
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/>
+        </g>`;
+      }
+      if (Number.isInteger(planet.row) && !outlineOnly) {
+        return `<g class="compare-body compare-catalog-planet">${planetSurfaceSvg(planet, cx, cy, r, id, color)}</g>`;
+      }
       const bands = outlineOnly ? '' : `
         <clipPath id="${id}-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
         <circle cx="${cx}" cy="${cy}" r="${r}" fill="#130b18"/>
@@ -2398,7 +2853,7 @@
       return `<g class="compare-body">${bands}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${Math.min(3, Math.max(1.5, r * 0.03))}"/></g>`;
     }
 
-    const displayName = (planet) => planet.isEarth ? 'la Tierra' : planet.name;
+    const displayName = (planet) => planet.isEarth ? 'la Tierra' : planet.isStar && planet.name === 'Sol' ? 'el Sol' : planet.name;
     const strong = (body, capital = false) => {
       const name = displayName(body.planet);
       return `<strong class="font-medium" style="color:${body.color}">${escapeHTML(capital ? name.charAt(0).toUpperCase() + name.slice(1) : name)}</strong>`;
@@ -2460,7 +2915,7 @@
       return `×${fmt(ratio, ratio < 1 ? 2 : 1)}`;
     }
 
-    // Vista de un solo par (planeta vs. Tierra): las tres cifras grandes de siempre
+    // Vista de un solo par: las tres cifras grandes de siempre
     function singleMetrics(planet, ref) {
       const radius = planet.radius;
       let diameter = noData;
@@ -2470,12 +2925,15 @@
         diameter = ratio >= 0.5 && ratio <= 2
           ? `${ratioText(radius, ref.radius).replace(' %', '')}${unit('%')}`
           : `×${fmt(ratio, ratio < 1 ? 2 : 1)}`;
-        diameterNote = `${fmt(ratio, 2)} veces el de ${escapeHTML(displayName(ref))}`;
+        const referenceName = ref.isStar && ref.name === 'Sol' ? 'nuestro Sol' : displayName(ref);
+        diameterNote = `${fmt(ratio, 2)} veces el tamaño de ${escapeHTML(referenceName)}`;
       }
       let mass = noData;
       let massNote = 'la NASA no tiene esta medición';
       if (planet.mass !== null) {
-        mass = `${planet.massCalculated ? approx + ' ' : ''}${fmt(planet.mass, planet.mass < 10 ? 2 : 0)}${unit('M⊕')}`;
+        const massValue = planet.isStar ? planet.mass / SOLAR_MASS_EARTH : planet.mass;
+        const massUnit = planet.isStar ? 'M☉' : 'M⊕';
+        mass = `${planet.massCalculated ? approx + ' ' : ''}${fmt(massValue, massValue < 10 ? 2 : 0)}${unit(massUnit)}`;
         massNote = planet.massCalculated ? 'estimada a partir del radio'
           : /sin/i.test(planet.massProvenance) ? 'masa mínima medida' : 'medida';
       }
@@ -2484,12 +2942,14 @@
       let gravityNote = 'necesita masa y radio';
       if (gravityValue !== null) {
         gravity = `${approx} ${fmt(gravityValue, gravityValue < 10 ? 2 : 1)}${unit('g')}`;
-        gravityNote = sizeClass(radius) === 'Rocoso' ? 'en la superficie · calculada (M / R²)' : 'a la altura de sus nubes · calculada (M / R²)';
+        gravityNote = planet.isStar || sizeClass(radius) === 'Rocoso'
+          ? 'en la superficie · calculada (M / R²)'
+          : 'a la altura de sus nubes · calculada (M / R²)';
       }
       document.getElementById('compare-metrics').innerHTML = `<dl class="grid grid-cols-[repeat(3,minmax(0,1fr))] border-y border-titanio/15 divide-x divide-titanio/15">
         ${metricCell('Diámetro', diameter, diameterNote) + metricCell('Masa', mass, massNote) + metricCell('Gravedad', gravity, gravityNote)}</dl>`;
       document.getElementById('compare-weight').textContent = gravityValue === null ? '' :
-        `Una persona que en la Tierra pesa 60 kg allí pesaría unos ${fmt(60 * gravityValue, 0)} kg${sizeClass(radius) === 'Rocoso' ? '.' : ', si pudiera flotar a la altura de sus nubes.'}`;
+        `Una persona que en la Tierra pesa 60 kg allí pesaría unos ${fmt(60 * gravityValue, 0)} kg${planet.isStar || sizeClass(radius) === 'Rocoso' ? '.' : ', si pudiera flotar a la altura de sus nubes.'}`;
     }
 
     // Vista de varios cuerpos: una tabla, cada fila relativa a la referencia
@@ -2504,9 +2964,9 @@
         const massVsRef = isRef ? muted('—') : (ratioText(planet.mass, ref.planet.mass) ?? muted('sin dato'));
         return `<tr class="${isRef ? 'is-ref' : ''}">
           <td><span class="inline-flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${body.color}"></span>${escapeHTML(planet.isEarth ? 'Tierra' : planet.name)}</span></td>
-          <td class="tabular">${planet.radius === null ? muted('sin dato') : `${fmt(planet.radius, 2)} R⊕`}</td>
+          <td class="tabular">${planet.radius === null ? muted('sin dato') : `${fmt(planet.isStar ? planet.radius / SOLAR_RADIUS_EARTH : planet.radius, 2)} ${planet.isStar ? 'R☉' : 'R⊕'}`}</td>
           <td class="tabular">${vsRef}</td>
-          <td class="tabular">${planet.mass === null ? muted('sin dato') : `${planet.massCalculated ? '≈ ' : ''}${fmt(planet.mass, planet.mass < 10 ? 2 : 0)} M⊕`}</td>
+          <td class="tabular">${planet.mass === null ? muted('sin dato') : `${planet.massCalculated ? '≈ ' : ''}${fmt(planet.isStar ? planet.mass / SOLAR_MASS_EARTH : planet.mass, planet.isStar ? 2 : planet.mass < 10 ? 2 : 0)} ${planet.isStar ? 'M☉' : 'M⊕'}`}</td>
           <td class="tabular">${massVsRef}</td>
           <td class="tabular">${gravity === null ? muted('sin dato') : `≈ ${fmt(gravity, gravity < 10 ? 2 : 1)} g`}</td>
           <td class="tabular">${gravity === null ? muted('—') : `${fmt(60 * gravity, 0)} kg`}</td>
@@ -2522,17 +2982,17 @@
     }
 
     function renderCompareChips() {
-      const list = comparePlanets();
+      const list = compareEntities();
       document.getElementById('compare-chips').innerHTML = list.map((planet, index) => `
         <li class="cmp-chip">
           <span class="dot" style="background:${COMPARE_COLORS[index % COMPARE_COLORS.length]}"></span>
-          <span class="name">${escapeHTML(planet.name)}</span>
+          <span class="name">${escapeHTML(planet === selectedPlanet && systemSelection === 'star' ? planet.host : planet.name)}</span>
           ${list.length > 1 ? `<button type="button" data-remove="${escapeHTML(planet.name)}" aria-label="Quitar ${escapeHTML(planet.name)} de la comparación"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>` : '<span class="w-2"></span>'}
         </li>`).join('');
-      document.getElementById('compare-count').textContent = list.length ? `${list.length} de ${MAX_COMPARE} planetas` : '';
+      document.getElementById('compare-count').textContent = list.length ? `${list.length} de ${MAX_COMPARE} cuerpos` : '';
       const full = list.length >= MAX_COMPARE;
       compareSearch.disabled = full;
-      compareSearch.placeholder = full ? `Máximo ${MAX_COMPARE} planetas: quita uno para añadir otro`
+      compareSearch.placeholder = full ? `Máximo ${MAX_COMPARE} cuerpos: quita uno para añadir otro`
         : list.length ? 'Añade otro planeta por nombre' : 'Busca un planeta por nombre';
       document.getElementById('compare-change').disabled = full;
       document.getElementById('compare-change').classList.toggle('opacity-40', full);
@@ -2541,14 +3001,25 @@
     function renderCompareRef(bodies, ref) {
       const row = document.getElementById('compare-ref-row');
       row.hidden = bodies.length < 2;
-      compareRefSelect.innerHTML = bodies.map((body) =>
-        `<option value="${escapeHTML(body.planet.name)}"${body === ref ? ' selected' : ''}>${escapeHTML(body.planet.isEarth ? 'la Tierra' : body.planet.name)}</option>`).join('');
+      const options = [...SOLAR_SYSTEM_REFERENCES];
+      for (const body of bodies) {
+        if (!options.some((option) => option.name === body.planet.name)) options.push(body.planet);
+      }
+      compareRefSelect.innerHTML = options.map((planet) =>
+        `<option value="${escapeHTML(planet.name)}"${planet.name === ref.planet.name ? ' selected' : ''}>${escapeHTML(displayName(planet))}</option>`).join('');
     }
 
     function renderCompare({ animate = false } = {}) {
       if (currentScreen !== 'comparar') return;
       renderCompareChips();
       if (!selectedPlanet) return;
+      const targetKey = systemSelection === 'star' ? `star:${selectedPlanet.host}` : `planet:${selectedPlanet.name}`;
+      if (targetKey !== lastCompareTarget) {
+        compareRef = defaultCompareReference().name;
+        compareReferenceToggle.checked = true;
+        lastCompareTarget = targetKey;
+      }
+      compareReferenceLabel.textContent = `Incluir ${displayName(selectedCompareReference())}`;
       const bodies = compareBodies();
       const ref = referenceBody(bodies);
       compareRef = ref.planet.name;
@@ -2603,8 +3074,8 @@
             <text x="${body.x}" y="${baseline - unknownR + 10}" text-anchor="middle" font-family="Orbitron" font-size="28" fill="rgba(232,237,242,.6)">?</text>`);
           continue;
         }
-        parts.push(compareBody(body.id, body.x, baseline, body.r, body.color, overlay, body.planet.isEarth));
-        if (!overlay && body.planet.habitableZone && !body.planet.isEarth) {
+        parts.push(compareBody(body.id, body.x, baseline, body.r, body.color, overlay, body.planet));
+        if (!overlay && body.planet.habitableZone && !body.planet.isEarth && !body.planet.isStar) {
           parts.push(`<ellipse cx="${body.x}" cy="${baseline - body.r}" rx="${body.r * 1.38}" ry="${body.r * 0.3}" transform="rotate(-14 ${body.x} ${baseline - body.r})" fill="none" stroke="#8AE2BB" stroke-width="2" opacity=".9"/>`);
         }
         if (body.r < 5 && !overlay) {
@@ -2620,7 +3091,9 @@
       }
 
       // Etiquetas
-      const radiusLabel = (planet) => planet.radius === null ? 'radio: sin dato' : `${fmt(planet.radius, 2)} R⊕`;
+      const radiusLabel = (planet) => planet.radius === null
+        ? 'radio: sin dato'
+        : `${fmt(planet.isStar ? planet.radius / SOLAR_RADIUS_EARTH : planet.radius, 2)} ${planet.isStar ? 'R☉' : 'R⊕'}`;
       placed.forEach((body, index) => {
         const name = body.planet.isEarth ? 'Tierra' : body.planet.name;
         let x = body.x;
@@ -2657,7 +3130,7 @@
       compareResults.hidden = !query;
       compareSearch.setAttribute('aria-expanded', String(Boolean(query)));
       if (!query) return;
-      const inList = new Set(comparePlanets());
+      const inList = new Set(compareEntities());
       compareResults.innerHTML = matches.length
         ? matches.slice(0, 8).map((planet) => `
             <button type="button" class="result-btn${inList.has(planet) ? ' opacity-50' : ''}" data-compare="${escapeHTML(planet.name)}"${inList.has(planet) ? ' disabled' : ''}>
@@ -2673,7 +3146,7 @@
     function addToCompare(planet) {
       if (!planet) return;
       if (!selectedPlanet) { selectPlanet(planet); return; }
-      if (comparePlanets().includes(planet) || comparePlanets().length >= MAX_COMPARE) return;
+      if (compareEntities().includes(planet) || compareEntities().length >= MAX_COMPARE) return;
       compareExtras.push(planet);
       renderCompare({ animate: true });
     }
@@ -2711,7 +3184,10 @@
     });
     compareRefSelect.addEventListener('change', () => { compareRef = compareRefSelect.value; renderCompare(); });
     compareOverlay.addEventListener('change', () => renderCompare());
-    compareEarth.addEventListener('change', () => renderCompare({ animate: true }));
+    compareReferenceToggle.addEventListener('change', () => {
+      compareRef = defaultCompareReference().name;
+      renderCompare({ animate: true });
+    });
     document.getElementById('compare-change').addEventListener('click', () => { compareSearch.focus(); compareSearch.value = ''; renderCompareResults(); });
     window.addEventListener('resize', () => renderCompare());
 
@@ -2904,6 +3380,9 @@
         scene.remove(object);
         object.geometry.dispose();
       }
+      const mapPlanets = visiblePlanets.filter((planet) => (
+        timelineActive || !systemGroup || planet.host !== selectedPlanet?.host
+      ));
       // En la línea del tiempo, los del año elegido brillan y crecen; los anteriores se atenúan
       const styleFor = timelineActive
         ? (planet) => {
@@ -2911,8 +3390,9 @@
           return planet.year === timelineYear ? { ...base, size: base.size * 1.7 } : { ...base, dim: 0.4 };
         }
         : (planet) => methodStyle(planet.method);
-      planetPoints = pointsFrom(visiblePlanets, styleFor, pointsMaterial);
-      const habitable = visiblePlanets.filter((planet) => planet.habitableZone === true);
+      planetPoints = pointsFrom(mapPlanets, styleFor, pointsMaterial);
+      planetPoints.userData.planets = mapPlanets;
+      const habitable = mapPlanets.filter((planet) => planet.habitableZone === true);
       habitableRings = pointsFrom(habitable, () => ({ color: '#8AE2BB', shape: 4, size: 15 }), ringsMaterial);
       scene.add(planetPoints, habitableRings);
     }
@@ -2936,11 +3416,12 @@
     selectionLabel.className = 'map-label map-label--selected';
     labelsLayer.appendChild(selectionLabel);
     let systemGroup = null;
+    let systemStar = null;
     let orbitingBodies = [];
 
     function semiMajorAxis(planet) {
-      if (planet.orbit !== null) return planet.orbit;
-      if (planet.period !== null) return Math.cbrt((planet.period / 365.25) ** 2); // aproximación con una estrella de masa solar
+      if (planet.orbit !== null && planet.orbit > 0) return planet.orbit;
+      if (planet.period !== null && planet.period > 0) return Math.cbrt((planet.period / 365.25) ** 2); // aproximación con una estrella de masa solar
       return null;
     }
 
@@ -2950,41 +3431,68 @@
         systemGroup.traverse((object) => { object.geometry?.dispose(); });
         systemGroup = null;
       }
+      systemStar = null;
       orbitingBodies = [];
-      const members = (systems.get(planet.host) || []).filter((member) => semiMajorAxis(member) !== null);
+      const members = systems.get(planet.host) || [];
       if (!planet.position || !members.length) return;
-      const maxAxis = Math.max(...members.map(semiMajorAxis));
-      const minPeriod = Math.min(...members.map((member) => member.period ?? 365.25 * semiMajorAxis(member) ** 1.5));
+      const knownAxes = members.map(semiMajorAxis).filter((axis) => axis !== null);
+      const largestKnownAxis = knownAxes.length ? Math.max(...knownAxes) : 0;
+      const orbitalMembers = members.map((member, index) => {
+        const axis = semiMajorAxis(member) ?? (largestKnownAxis
+          ? largestKnownAxis * (index + 1) / (members.length + 1)
+          : index + 1);
+        const period = member.period !== null && member.period > 0
+          ? member.period
+          : 365.25 * axis ** 1.5;
+        return { member, axis, period };
+      });
+      const maxAxis = Math.max(...orbitalMembers.map(({ axis }) => axis));
+      const minPeriod = Math.min(...orbitalMembers.map(({ period }) => period));
       systemGroup = new THREE.Group();
       systemGroup.position.copy(planet.position);
       systemGroup.rotation.x = 0.42;
-      for (const member of members) {
-        const radius = 1.4 + 5.6 * Math.sqrt(semiMajorAxis(member) / maxAxis);
+      systemGroup.userData.host = planet.host;
+      for (const { member, axis, period } of orbitalMembers) {
+        const radius = 1.4 + 5.6 * Math.sqrt(axis / maxAxis);
         const isSelected = member === planet;
         const points = [];
         for (let i = 0; i <= 96; i++) {
           const angle = (i / 96) * Math.PI * 2;
           points.push(new THREE.Vector3(Math.cos(angle) * radius, 0, Math.sin(angle) * radius));
         }
-        systemGroup.add(new THREE.Line(
+        const orbit = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(points),
           new THREE.LineBasicMaterial({ color: isSelected ? 0xe7be78 : 0xe8edf2, transparent: true, opacity: isSelected ? 0.75 : 0.22, depthWrite: false })
-        ));
+        );
+        systemGroup.add(orbit);
         const body = new THREE.Mesh(
-          new THREE.SphereGeometry(isSelected ? 0.34 : 0.22, 16, 16),
+          new THREE.SphereGeometry(0.22, 16, 16),
           new THREE.MeshBasicMaterial({ color: isSelected ? 0xe7be78 : 0xe8edf2 })
         );
+        body.scale.setScalar(isSelected ? 1.55 : 1);
+        body.userData.systemObject = { type: 'planet', planet: member };
         let hash = 0;
         for (const character of member.name) hash = (hash * 31 + character.charCodeAt(0)) | 0;
-        const period = member.period ?? 365.25 * semiMajorAxis(member) ** 1.5;
-        const entry = { body, radius, angle: (Math.abs(hash) % 628) / 100, speed: 0.6 * (minPeriod / period) };
+        const entry = { body, orbit, member, radius, angle: (Math.abs(hash) % 628) / 100, speed: 0.6 * (minPeriod / period) };
         body.position.set(Math.cos(entry.angle) * radius, 0, Math.sin(entry.angle) * radius);
         systemGroup.add(body);
         orbitingBodies.push(entry);
       }
-      const star = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf4f1e8 }));
-      systemGroup.add(star);
+      systemStar = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf4f1e8 }));
+      systemStar.userData.systemObject = { type: 'star', host: planet.host };
+      systemGroup.add(systemStar);
       scene.add(systemGroup);
+      updateSystemSelection();
+    }
+
+    function updateSystemSelection() {
+      for (const entry of orbitingBodies) {
+        const isSelected = entry.member === selectedPlanet;
+        entry.body.scale.setScalar(isSelected ? 1.55 : 1);
+        entry.body.material.color.setHex(isSelected ? 0xe7be78 : 0xe8edf2);
+        entry.orbit.material.color.setHex(isSelected ? 0xe7be78 : 0xe8edf2);
+        entry.orbit.material.opacity = isSelected ? 0.75 : 0.22;
+      }
     }
 
     function updateSelectionGraphics() {
@@ -3001,7 +3509,8 @@
       selectionLabel.innerHTML = position
         ? `${escapeHTML(selectedPlanet.name)} <span class="text-titanio/60">· ${escapeHTML(formatDistance(selectedPlanet.distanceLy))}</span>`
         : '';
-      buildSystemOrbits(selectedPlanet);
+      if (selectedPlanet.position && systemGroup?.userData.host === selectedPlanet.host) updateSystemSelection();
+      else buildSystemOrbits(selectedPlanet);
     }
 
     // E. Vuelo de cámara (Eyes-style): se interrumpe si el usuario mueve el mapa
@@ -3033,18 +3542,30 @@
     // F. Interacción: pasar el cursor muestra el nombre; clic selecciona y viaja
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    function pick(clientX, clientY) {
-      if (!planetPoints || !visiblePlanets.length) return null;
+    function setPointerRay(clientX, clientY) {
       const bounds = renderer.domElement.getBoundingClientRect();
       pointer.set(((clientX - bounds.left) / bounds.width) * 2 - 1, -((clientY - bounds.top) / bounds.height) * 2 + 1);
       raycaster.setFromCamera(pointer, camera);
+    }
+
+    function pickSystemObject(clientX, clientY) {
+      if (!renderer || !systemGroup?.visible || timelineActive) return null;
+      setPointerRay(clientX, clientY);
+      const pickables = [...orbitingBodies.map((entry) => entry.body), systemStar].filter(Boolean);
+      const hit = raycaster.intersectObjects(pickables, false)[0];
+      return hit?.object.userData.systemObject || null;
+    }
+
+    function pick(clientX, clientY) {
+      if (!renderer || !planetPoints || !visiblePlanets.length) return null;
+      setPointerRay(clientX, clientY);
       const viewDistance = camera.position.distanceTo(controls.target);
       raycaster.params.Points.threshold = Math.max(0.25, viewDistance * 0.011);
       const hits = raycaster.intersectObject(planetPoints);
       if (!hits.length) return null;
       let best = hits[0];
       for (const hit of hits) if (hit.distanceToRay < best.distanceToRay) best = hit;
-      return visiblePlanets[best.index] || null;
+      return planetPoints.userData.planets[best.index] || null;
     }
 
     if (renderer) {
@@ -3053,6 +3574,12 @@
       renderer.domElement.addEventListener('pointerdown', (event) => { down = { x: event.clientX, y: event.clientY }; });
       renderer.domElement.addEventListener('pointerup', (event) => {
         if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) return;
+        const systemObject = pickSystemObject(event.clientX, event.clientY);
+        if (systemObject?.type === 'star') { showStarDetails(); return; }
+        if (systemObject?.type === 'planet') {
+          selectPlanet(systemObject.planet, { fly: false });
+          return;
+        }
         const planet = pick(event.clientX, event.clientY);
         if (planet) selectPlanet(planet, { fly: !timelineActive });
       });
@@ -3061,6 +3588,22 @@
         if (hoverFrame) return;
         hoverFrame = requestAnimationFrame(() => {
           hoverFrame = 0;
+          const systemObject = pickSystemObject(event.clientX, event.clientY);
+          if (systemObject) {
+            renderer.domElement.style.cursor = 'pointer';
+            const title = systemObject.type === 'star'
+              ? `Estrella · ${escapeHTML(systemObject.host)}`
+              : `${shapeIcon(systemObject.planet.method)}${escapeHTML(systemObject.planet.name)}`;
+            const detail = systemObject.type === 'star'
+              ? 'Clic para ver los datos de la estrella'
+              : 'Clic para ver los datos del planeta';
+            tooltip.innerHTML = `<span class="flex items-center gap-2 text-titanio">${title}</span><span class="text-titanio/65">${detail}</span>`;
+            tooltip.hidden = false;
+            const bounds = mapHost.getBoundingClientRect();
+            const x = Math.min(event.clientX - bounds.left + 14, bounds.width - tooltip.offsetWidth - 8);
+            tooltip.style.transform = `translate(${x}px, ${event.clientY - bounds.top + 14}px)`;
+            return;
+          }
           const planet = pick(event.clientX, event.clientY);
           renderer.domElement.style.cursor = planet ? 'pointer' : '';
           if (!planet) { tooltip.hidden = true; return; }
@@ -3106,7 +3649,7 @@
       // En la línea del tiempo: sin órbitas, y la selección solo si ya se había descubierto
       const selectionShown = Boolean(selectedPlanet?.position) &&
         (!timelineActive || (selectedPlanet.year !== null && selectedPlanet.year <= timelineYear));
-      selectionMarker.visible = selectionShown;
+      selectionMarker.visible = selectionShown && (timelineActive || !systemGroup);
       sunLine.visible = selectionShown && !timelineActive;
       if (systemGroup) systemGroup.visible = !timelineActive;
 
@@ -3123,8 +3666,18 @@
 
       for (const ring of ringLabels) placeLabel(ring.element, ring.anchor, 6, -14);
       placeLabel(sunLabel, sun.position, 10, -18);
-      if (selectionMarker.visible) placeLabel(selectionLabel, selectionMarker.position, 18, -24);
-      else selectionLabel.style.visibility = 'hidden';
+      if (selectionShown && systemGroup && !timelineActive) {
+        const selectedBody = orbitingBodies.find((entry) => entry.member === selectedPlanet);
+        if (selectedBody) {
+          placeLabel(selectionLabel, systemGroup.localToWorld(selectedBody.body.position.clone()), 18, -24);
+        } else {
+          placeLabel(selectionLabel, selectionMarker.position, 18, -24);
+        }
+      } else if (selectionMarker.visible) {
+        placeLabel(selectionLabel, selectionMarker.position, 18, -24);
+      } else {
+        selectionLabel.style.visibility = 'hidden';
+      }
 
       renderer.render(scene, camera);
     }
@@ -3311,17 +3864,10 @@
       const r = sizes[kind];
       const ring = planet.habitableZone
         ? `<ellipse cx="160" cy="160" rx="${r * 1.7}" ry="${r * 1.7 * 0.25}" transform="rotate(-16 160 160)" fill="none" stroke="#8AE2BB" stroke-width="4" filter="url(#ficha-glow)"/>` : '';
+      const id = `ficha-${planetRenderSeed(planet.name).toString(36)}`;
       return `<svg viewBox="0 0 320 320" class="w-full max-w-[320px] h-auto mx-auto overflow-visible" aria-hidden="true">
-        <defs>
-          <radialGradient id="ficha-body-grad" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#34536D"/><stop offset=".55" stop-color="#183149"/><stop offset="1" stop-color="#0B1C2D"/></radialGradient>
-          <filter id="ficha-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          <clipPath id="ficha-clip"><circle cx="160" cy="160" r="${r - 1}"/></clipPath>
-        </defs>
-        <circle cx="160" cy="160" r="${r}" fill="url(#ficha-body-grad)"/>
-        <g clip-path="url(#ficha-clip)" fill="none" stroke="#79D9F2" stroke-opacity=".4" stroke-width="2">
-          <ellipse cx="160" cy="${160 - r * 0.5}" rx="${r * 1.3}" ry="${r * 0.13}"/><ellipse cx="160" cy="${160 + r * 0.02}" rx="${r * 1.3}" ry="${r * 0.18}"/><ellipse cx="160" cy="${160 + r * 0.52}" rx="${r * 1.3}" ry="${r * 0.12}"/>
-        </g>
-        <circle cx="160" cy="160" r="${r}" fill="none" stroke="#79D9F2" stroke-width="3" filter="url(#ficha-glow)"/>
+        <defs><filter id="ficha-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        ${planetSurfaceSvg(planet, 160, 160, r, id, '#79D9F2')}
         ${ring}
       </svg>`;
     }
@@ -3330,7 +3876,7 @@
       if (currentScreen !== 'ficha' || !selectedPlanet) return;
       const planet = selectedPlanet;
       const kind = sizeClass(planet.radius);
-      const temperature = temperatureClass(planet.insol);
+      const classLine = planetType(planet).toLowerCase();
       const enc = encodeURIComponent(planet.name);
       document.title = `${planet.name} · Ficha · Pizza Planet`;
       document.getElementById('ficha-header-title').textContent = `Ficha · ${planet.name}`;
@@ -3365,14 +3911,14 @@
         <div class="grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center">
           <figure class="order-2 lg:order-1">
             ${fichaIllustration(planet)}
-            <figcaption class="mt-3 text-center font-mono text-[0.7rem] text-titanio/55">Ilustración según su tamaño · no es una imagen real</figcaption>
+            <figcaption class="mt-3 text-center font-mono text-[0.7rem] text-titanio/55">Render ilustrativo basado en radio, masa, temperatura e insolación · no es imagen real</figcaption>
           </figure>
           <div class="order-1 lg:order-2 min-w-0">
             <h2 class="font-display font-black text-[clamp(2.3rem,7vw,4.6rem)] leading-[0.95] break-words" style="text-shadow: 4px 4px 0 var(--uv)">${escapeHTML(planet.name)}</h2>
-            <p class="mt-4 text-lg text-titanio/85">${escapeHTML([kind ? `Mundo ${kind.toLowerCase()}` : 'Tamaño sin dato', temperature].filter(Boolean).join(' · '))}${kind ? ' <span class="text-titanio/55 text-sm">(clasificación aproximada)</span>' : ''}</p>
+            <p class="mt-4 text-lg text-titanio/85">${escapeHTML(kind ? `Mundo ${classLine}` : classLine)}${kind ? ' <span class="text-titanio/55 text-sm">(clasificación aproximada)</span>' : ''}</p>
             <p class="mt-3 max-w-[56ch] text-titanio/75 leading-relaxed">${planet.habitableZone ? '<span class="inline-block mr-2 px-2.5 py-1 border border-acido/60 text-acido font-mono text-[0.68rem] uppercase tracking-[0.12em] align-middle">Zona habitable ≈</span>' : ''}${habitableLine}</p>
             <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a href="#/comparar/${enc}" class="btn-solid"><span>Comparar con la Tierra <svg viewBox="0 0 16 16" class="w-4 h-4" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg></span></a>
+              <a href="#/comparar/${enc}" class="btn-solid"><span>Comparar con ${escapeHTML(planetComparisonReference(planet))} <svg viewBox="0 0 16 16" class="w-4 h-4" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg></span></a>
               ${planet.year !== null ? `<a href="#/tiempo/${planet.year}" class="link-wavy">Ver en la línea temporal</a>` : ''}
               ${planet.position ? `<a href="#/explorar/${enc}" class="link-wavy">Ver en el mapa 3D</a>` : '<span class="text-sm text-titanio/60">Sin posición en el mapa</span>'}
             </div>
