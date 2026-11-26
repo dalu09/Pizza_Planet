@@ -2118,11 +2118,23 @@
     }
 
     function sizeClass(radius) {
-      if (radius === null) return null;
+      if (!Number.isFinite(radius)) return null;
       if (radius <= 1.6) return 'Rocoso';
       if (radius <= 4) return 'Mini-Neptuno';
       if (radius <= 10) return 'Tipo Neptuno';
       return 'Gigante gaseoso';
+    }
+    function classificationExplanation(planet) {
+      const type = sizeClass(planet.radius);
+      if (!type) return 'No se puede asignar una categoría por tamaño porque el catálogo no tiene una medición del radio.';
+      const radius = `${fmt(planet.radius, 2)} R⊕`;
+      const reason = {
+        'Rocoso': `Se agrupa como rocoso porque su radio (${radius}) es de hasta 1.6 R⊕.`,
+        'Mini-Neptuno': `Se agrupa como mini-Neptuno porque su radio (${radius}) es mayor que 1.6 y de hasta 4 R⊕.`,
+        'Tipo Neptuno': `Se agrupa como tipo Neptuno porque su radio (${radius}) es mayor que 4 y de hasta 10 R⊕.`,
+        'Gigante gaseoso': `Se agrupa como gigante gaseoso porque su radio (${radius}) supera 10 R⊕.`
+      }[type];
+      return `${reason} Es una clasificación aproximada por tamaño y no confirma su composición.`;
     }
     function planetComparisonReference(planet) {
       const type = sizeClass(planet.radius);
@@ -3913,6 +3925,7 @@
           <div class="order-1 lg:order-2 min-w-0">
             <h2 class="font-display font-black text-[clamp(2.3rem,7vw,4.6rem)] leading-[0.95] break-words" style="text-shadow: 4px 4px 0 var(--uv)">${escapeHTML(planet.name)}</h2>
             <p class="mt-4 text-lg text-titanio/85">${escapeHTML(kind ? `Mundo ${classLine}` : classLine)}${kind ? ' <span class="text-titanio/55 text-sm">(clasificación aproximada)</span>' : ''}</p>
+            <p class="mt-2 max-w-[56ch] text-sm text-titanio/70 leading-relaxed">${escapeHTML(classificationExplanation(planet))}</p>
             <p class="mt-3 max-w-[56ch] text-titanio/75 leading-relaxed">${planet.habitableZone ? '<span class="inline-block mr-2 px-2.5 py-1 border border-acido/60 text-acido font-mono text-[0.68rem] uppercase tracking-[0.12em] align-middle">Zona habitable ≈</span>' : ''}${habitableLine}</p>
             <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a href="#/comparar/${enc}" class="btn-solid"><span>Comparar con ${escapeHTML(planetComparisonReference(planet))} <svg viewBox="0 0 16 16" class="w-4 h-4" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg></span></a>
